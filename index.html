@@ -46,14 +46,14 @@
         <ul class="navlinks">
           <li><a href="events.html">Events</a></li>
           <li><a href="venues.html">Venues</a></li>
+          <li><a href="private-screening.html">Private Screening</a></li>
           <li><a href="gift-card.html">Gift Card</a></li>
           <li><a href="faq.html">FAQ</a></li>
           <li class="has-submenu">
             <button type="button" class="submenu-toggle" aria-expanded="false" aria-haspopup="true">More</button>
             <ul class="submenu">
               <li><a href="gallery.html">Gallery</a></li>
-              <li><a href="index.html#private">Private Screening</a></li>
-              <li><a href="#about">About Us</a></li>
+              <li><a href="about.html">About Us</a></li>
             </ul>
           </li>
         </ul>
@@ -65,12 +65,20 @@
   </header>
 
   <main id="main">
-    <section class="hero">
+    <section class="hero" data-hero>
+      <div class="hero-slides">
+        <img class="hero-slide is-active" src="assets/images/photos/screening-1.jpg" alt="">
+        <img class="hero-slide" src="assets/images/photos/screening-2.jpg" alt="" loading="lazy">
+        <img class="hero-slide" src="assets/images/photos/screening-3.jpg" alt="" loading="lazy">
+        <!-- Montage slide: shows its poster until assets/video/hero-montage.mp4 is added -->
+        <video class="hero-slide" muted loop playsinline preload="none" poster="assets/images/photos/screening-2.jpg"><source src="assets/video/hero-montage.mp4" type="video/mp4"></video>
+      </div>
       <div class="wrap hero-inner">
         <h1 class="hero-title display">India's only <em>immersive cinema</em> experience</h1>
-        <p class="hero-sub">Watch movies that you've missed on the big screen — at rooftops, farms, microbreweries, amphitheatres and other popular hangouts.</p>
+        <p class="hero-sub">The movies you missed, back on the big screen — at rooftops, farms and amphitheatres.</p>
         <a href="join-the-club.html" class="btn btn-glass">Join the Club</a>
       </div>
+      <div class="hero-dots" data-hero-dots></div>
     </section>
 
     <div class="glow-host">
@@ -81,43 +89,9 @@
               <h2 class="display">Upcoming Screenings</h2>
               <p>Three ways to spend the night this month</p>
             </div>
-            <a href="events.html" class="link-arrow">View All Events <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
           </div>
-          <div class="events-grid">
-          <article class="ticket" data-type="candlelight">
-            <a class="ticket-image" href="event-detail.html?id=la-la-land-bandra-rooftop" tabindex="-1" aria-hidden="true"><img src="assets/images/photos/screening-1.jpg" alt="" loading="lazy"><span class="tag">Candlelight Cinema</span></a>
-            <div class="ticket-body">
-              <h3><a href="event-detail.html?id=la-la-land-bandra-rooftop">La La Land</a></h3>
-              <div class="ticket-meta"><span>Rooftop, Bandra — Mumbai</span><span>Sun, 30 Aug &middot; 7:30 PM</span></div>
-              <div class="ticket-foot">
-                <a class="link-arrow" href="event-detail.html?id=la-la-land-bandra-rooftop">View Details</a>
-                <a class="btn btn-primary" href="cart.html?id=la-la-land-bandra-rooftop" data-buy="la-la-land-bandra-rooftop">Buy Now</a>
-              </div>
-            </div>
-          </article>
-          <article class="ticket" data-type="gourmet">
-            <a class="ticket-image" href="event-detail.html?id=grand-budapest-hotel-indiranagar" tabindex="-1" aria-hidden="true"><img src="assets/images/photos/screening-2.jpg" alt="" loading="lazy"><span class="tag">Gourmet Cinema</span></a>
-            <div class="ticket-body">
-              <h3><a href="event-detail.html?id=grand-budapest-hotel-indiranagar">The Grand Budapest Hotel</a></h3>
-              <div class="ticket-meta"><span>Microbrewery, Indiranagar — Bangalore</span><span>Fri, 5 Sep &middot; 8:00 PM</span></div>
-              <div class="ticket-foot">
-                <a class="link-arrow" href="event-detail.html?id=grand-budapest-hotel-indiranagar">View Details</a>
-                <a class="btn btn-primary" href="cart.html?id=grand-budapest-hotel-indiranagar" data-buy="grand-budapest-hotel-indiranagar">Buy Now</a>
-              </div>
-            </div>
-          </article>
-          <article class="ticket" data-type="drive-in">
-            <a class="ticket-image" href="event-detail.html?id=interstellar-inception-gachibowli" tabindex="-1" aria-hidden="true"><img src="assets/images/photos/screening-3.jpg" alt="" loading="lazy"><span class="tag">Drive-in</span></a>
-            <div class="ticket-body">
-              <h3><a href="event-detail.html?id=interstellar-inception-gachibowli">Interstellar + Inception</a></h3>
-              <div class="ticket-meta"><span>Amphitheatre, Gachibowli — Hyderabad</span><span>Sat, 13 Sep &middot; 7:00 PM</span></div>
-              <div class="ticket-foot">
-                <a class="link-arrow" href="event-detail.html?id=interstellar-inception-gachibowli">View Details</a>
-                <a class="btn btn-primary" href="cart.html?id=interstellar-inception-gachibowli" data-buy="interstellar-inception-gachibowli">Buy Now</a>
-              </div>
-            </div>
-          </article>
-          </div>
+          <div class="events-grid" data-events="la-la-land-bandra-rooftop,grand-budapest-hotel-indiranagar,interstellar-inception-gachibowli"></div>
+          <div class="section-cta"><a href="events.html" class="btn btn-outline btn-wide">View All Events</a></div>
         </div>
       </section>
 
@@ -143,7 +117,7 @@
               <h2 class="display">Request a screening for your tribe!</h2>
               <p>Birthdays, proposals, wrap parties, corporate nights — we'll build the whole set for you, anywhere in the city.</p>
             </div>
-            <a href="mailto:hello@sunsetcinemaclub.in?subject=Private%20screening" class="btn btn-primary btn-wide">Plan your screening</a>
+            <a href="private-screening.html" class="btn btn-primary btn-wide">Plan your screening</a>
             <div class="bulbs" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
           </div>
         </div>
@@ -195,6 +169,7 @@
         <div>
           <div class="foot-brand"><img class="brand-logo" src="assets/images/scc-logo.png" alt="Sunset Cinema Club" width="815" height="609"></div>
           <p class="foot-tag">India's only immersive outdoor cinema experience — five cities, one big screen under the sky.</p>
+          <ul class="foot-social"><li><a href="https://www.instagram.com/clubsunsetcinema/" target="_blank" rel="noopener" aria-label="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="3.8"/><path d="M17 7v.1"/></svg></a></li><li><a href="https://www.facebook.com/clubsunsetcinema/" target="_blank" rel="noopener" aria-label="Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 21v-7.5h3l.5-3.5H14V8c0-1 .5-1.8 2-1.8h1.6V3.2C17 3.1 16 3 15 3c-2.8 0-4.6 1.7-4.6 4.7V10H7.5v3.5h2.9V21"/></svg></a></li><li><a href="#" aria-label="LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M8 10.5V17M8 7.2v.1M12 17v-6.5M12 13.2c0-1.6 1.2-2.7 2.6-2.7s2.4 1 2.4 2.7V17"/></svg></a></li></ul>
         </div>
         <div class="foot-col">
           <h4>Explore</h4>
@@ -202,8 +177,9 @@
             <li><a href="events.html">Events</a></li>
             <li><a href="venues.html">Venues</a></li>
             <li><a href="gallery.html">Gallery</a></li>
-            <li><a href="index.html#private">Private Screening</a></li>
+            <li><a href="private-screening.html">Private Screening</a></li>
             <li><a href="gift-card.html">Gift Card</a></li>
+            <li><a href="about.html">About Us</a></li>
           </ul>
         </div>
         <div class="foot-col">

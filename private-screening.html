@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Private Screening — Sunset Cinema Club</title>
+  <meta name="description" content="Host a private Sunset Cinema Club screening for your birthday, team or celebration.">
+  <meta name="theme-color" content="#181715">
+  <link rel="icon" type="image/png" href="assets/images/scc-mark.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;600;700;800;900&amp;family=Space+Grotesk:wght@400;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header>
+    <div class="wrap bulbs" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+
+    <nav class="wrap" aria-label="Primary">
+      <div class="nav-left">
+        <a href="index.html" class="brand"><img class="brand-logo" src="assets/images/scc-logo.png" alt="Sunset Cinema Club" width="815" height="609"></a>
+        <div class="city-select">
+          <button type="button" class="city-select-btn" aria-expanded="false" aria-haspopup="true" aria-label="Choose city">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg> <b>Mumbai</b> <span class="caret"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></span>
+          </button>
+          <ul class="city-menu">
+            <li><button type="button" aria-current="true">Mumbai</button></li>
+            <li><button type="button">Bangalore</button></li>
+            <li><button type="button">Hyderabad</button></li>
+            <li><button type="button">Delhi NCR</button></li>
+            <li><button type="button">Pune</button></li>
+          </ul>
+        </div>
+      </div>
+
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <span></span><span></span><span></span>
+      </button>
+
+      <div class="nav-panel" id="primary-nav">
+        <ul class="navlinks">
+          <li><a href="events.html">Events</a></li>
+          <li><a href="venues.html">Venues</a></li>
+          <li><a href="private-screening.html" aria-current="page">Private Screening</a></li>
+          <li><a href="gift-card.html">Gift Card</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li class="has-submenu">
+            <button type="button" class="submenu-toggle" aria-expanded="false" aria-haspopup="true">More</button>
+            <ul class="submenu">
+              <li><a href="gallery.html">Gallery</a></li>
+              <li><a href="about.html">About Us</a></li>
+            </ul>
+          </li>
+        </ul>
+        <div class="navright">
+          <a href="join-the-club.html" class="btn btn-outline">Join the Club</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <div class="promo-strip">
+    <div class="wrap">
+      <span><b>Members watch free.</b> <span class="promo-more">Get a season pass to every Sunset Cinema Club screening.</span></span>
+      <a href="join-the-club.html">View Details <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+    </div>
+  </div>
+
+  <main id="main">
+
+    <section class="page-hero">
+      <div class="wrap">
+        <h1>Request a screening for your tribe</h1>
+        <p>We organise private screenings for groups at some of the best venues in town. Tell us what you have in mind and we'll get back to you.</p>
+      </div>
+    </section>
+
+    <section id="private-form">
+      <div class="wrap">
+        <div class="checkout">
+          <div class="checkout-main">
+            <form id="privateForm" novalidate>
+              <div class="form-block">
+                <h2 class="form-h">Your Details</h2>
+                <div class="field-row">
+                  <div class="field"><label for="pName">Full Name</label><input class="input" type="text" id="pName" required autocomplete="name" placeholder="eg. Amit Saxena"></div>
+                  <div class="field"><label for="pCompany">Company (optional)</label><input class="input" type="text" id="pCompany" autocomplete="organization" placeholder="eg. Acme Pvt Ltd"></div>
+                  <div class="field"><label for="pEmail">Email</label><input class="input" type="email" id="pEmail" required autocomplete="email" placeholder="eg. amit@domain.com"></div>
+                  <div class="field"><label for="pPhone">Contact Number</label><input class="input" type="tel" id="pPhone" required autocomplete="tel" inputmode="tel" pattern="[0-9+\s\-]{10,15}" placeholder="+91 - enter 10 digit mobile number"></div>
+                </div>
+              </div>
+
+              <div class="form-block">
+                <h2 class="form-h">Your Screening</h2>
+                <div class="field-row">
+                  <div class="field"><label for="pCity">City</label><select class="input" id="pCity" required><option value="" disabled selected>Select</option><option>Mumbai</option><option>Bangalore</option><option>Hyderabad</option><option>Delhi NCR</option><option>Pune</option></select></div>
+                  <div class="field"><label for="pOccasion">Occasion</label><select class="input" id="pOccasion" required><option value="" disabled selected>Select</option><option>Birthday or anniversary</option><option>Proposal</option><option>Corporate offsite</option><option>Product launch</option><option>Something else</option></select></div>
+                  <div class="field"><label for="pDate">Preferred Date</label><input class="input" type="date" id="pDate" required></div>
+                  <div class="field"><label for="pGuests">Number of Guests</label><input class="input" type="number" id="pGuests" required min="2" inputmode="numeric" placeholder="eg. 40"></div>
+                </div>
+                <div class="field field--gap">
+                  <label for="pMsg">Anything else? (optional)</label>
+                  <textarea class="input" id="pMsg" rows="3" maxlength="500" placeholder="The film you'd like to screen, venue ideas, food and drinks"></textarea>
+                </div>
+              </div>
+
+              <p class="form-error" id="pError" role="alert" hidden></p>
+              <div class="form-actions"><button class="btn btn-primary" type="submit">Send Request</button></div>
+            </form>
+
+            <div class="success-panel" id="privateSuccess" tabindex="-1" hidden>
+              <span class="icon-badge" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+              <h2 class="display">Request Received</h2>
+              <p id="pSuccessText">Our team will get in touch with you shortly.</p>
+              <a href="events.html" class="btn btn-outline">Browse Screenings</a>
+            </div>
+          </div>
+
+          <aside class="checkout-aside checkout-aside--after">
+            <img class="aside-photo" src="assets/images/photos/screening-3.jpg" alt="Guests watching an outdoor Sunset Cinema Club screening">
+            <div class="benefits">
+              <h3>Great for</h3>
+              <ul class="check-list">
+                <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16.5 9.5"/></svg> Birthdays and anniversaries</li>
+                <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16.5 9.5"/></svg> Proposals and celebrations</li>
+                <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16.5 9.5"/></svg> Team offsites and product launches</li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="foot-rule"></div>
+    <div class="bulbs foot-bulbs" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    <div class="wrap">
+      <div class="foot-grid">
+        <div>
+          <div class="foot-brand"><img class="brand-logo" src="assets/images/scc-logo.png" alt="Sunset Cinema Club" width="815" height="609"></div>
+          <p class="foot-tag">India's only immersive outdoor cinema experience — five cities, one big screen under the sky.</p>
+          <ul class="foot-social"><li><a href="https://www.instagram.com/clubsunsetcinema/" target="_blank" rel="noopener" aria-label="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="3.8"/><path d="M17 7v.1"/></svg></a></li><li><a href="https://www.facebook.com/clubsunsetcinema/" target="_blank" rel="noopener" aria-label="Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 21v-7.5h3l.5-3.5H14V8c0-1 .5-1.8 2-1.8h1.6V3.2C17 3.1 16 3 15 3c-2.8 0-4.6 1.7-4.6 4.7V10H7.5v3.5h2.9V21"/></svg></a></li><li><a href="#" aria-label="LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M8 10.5V17M8 7.2v.1M12 17v-6.5M12 13.2c0-1.6 1.2-2.7 2.6-2.7s2.4 1 2.4 2.7V17"/></svg></a></li></ul>
+        </div>
+        <div class="foot-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="events.html">Events</a></li>
+            <li><a href="venues.html">Venues</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="private-screening.html">Private Screening</a></li>
+            <li><a href="gift-card.html">Gift Card</a></li>
+            <li><a href="about.html">About Us</a></li>
+          </ul>
+        </div>
+        <div class="foot-col">
+          <h4>Cities</h4>
+          <ul>
+            <li><a href="#">Mumbai</a></li>
+            <li><a href="#">Bangalore</a></li>
+            <li><a href="#">Hyderabad</a></li>
+            <li><a href="#">Delhi NCR</a></li>
+            <li><a href="#">Pune</a></li>
+          </ul>
+        </div>
+        <div class="foot-col">
+          <h4>Get In Touch</h4>
+          <ul>
+            <li><a href="mailto:hello@sunsetcinemaclub.in">hello@sunsetcinemaclub.in</a></li>
+            <li><a href="tel:+919876543210">+91 98765 43210</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">Copyright sunsetcinemaclub.in 2026</div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
