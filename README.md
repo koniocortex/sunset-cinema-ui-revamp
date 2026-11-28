@@ -6,7 +6,7 @@ and marquee-bulb motifs. UX journeys are unchanged; this is a visual reskin.
 
 ## Status
 
-Static, framework-agnostic scaffold — **Home**, **Events**, **Event detail**, **Venues**, **FAQs**, **Gallery**, **Gift Card** and **Join The Club** pages —
+Static, framework-agnostic scaffold — **Home**, **Events**, **Event detail**, **Venues**, **FAQs**, **Gallery**, **Gift Card**, **Join The Club**, **Private Screening** and **About Us** pages —
 converted from the approved concept and made responsive. Ready to be wired into
 the real stack.
 
@@ -15,13 +15,15 @@ the real stack.
 ```
 Website/
 ├── index.html          # Home page
-├── events.html         # Mumbai events listing (venue filter + load more)
-├── venues.html         # Mumbai venues grid (type filter)
+├── events.html         # Mumbai events listing (IP filter + load more)
+├── venues.html         # Mumbai venues grid (IP filter)
 ├── event-detail.html   # Shared event template, populated from SCC_EVENTS via ?id=
-├── faq.html            # Grouped accordions (General / Membership / Payment / Misc) + search
+├── faq.html            # Grouped accordions (General / Membership / Payment / Misc)
 ├── gallery.html        # City-filtered album cards + <dialog> lightbox with thumbnail strip
-├── gift-card.html      # 2-step gift checkout (recipient → your details & pay), live card preview
-├── join-the-club.html  # 2-step membership checkout (details → review & pay), plan card
+├── gift-card.html      # One-form gift checkout, preset or custom amount, live card preview
+├── join-the-club.html  # 2-step membership checkout, plan card, How It Works + Benefits
+├── private-screening.html # Private screening enquiry form
+├── about.html          # About Us (placeholder copy)
 ├── cart.html           # 2-step ticket checkout: ?id=<event>[&session=<host>:<key>]
 ├── css/
 │   └── styles.css       # All styles — tokens at top, responsive block at bottom
@@ -48,6 +50,18 @@ Desktop pass against `SCC_Wireframes_v2/desktop:*`. Key changes:
 - New shared blocks: `.banner--member` ("Not a member yet?"), `.stepper`, `.summary-card`, `.qty`, `.modal`, lightbox thumbnail strip.
 - Placeholder photography: `assets/images/photos/screening-1..3.jpg` (real SCC photos), rotated across cards, heroes and albums.
 - Demo voucher code everywhere: `SUNSET500` (₹500 off).
+
+## Nov 2026 review update
+
+Full list and open items: `REVISIONS.md`. Key changes:
+
+- **Header**: Events · Venues · Private Screening · Gift Card · FAQ · More (Gallery / About Us). No breadcrumbs anywhere.
+- **City**: required pop-up on first visit, stored in `localStorage` as `scc-city`. Demo wiring: label only.
+- **Event grids** render from `SCC_EVENTS` via `[data-events="id,id"]`, so `cardHTML` in `main.js` is the only card template.
+- **IPs**: add an icon to `IP_PATHS` in `main.js`; badges and filter pills pick it up. Venue cards list several IPs as space-separated `data-type`.
+- **Event detail**: poster-only right column, Venue Details / Terms tabs, `.buy-bar` (always on at ≤960px, past the banner above that).
+- **Member RSVP**: ₹0 ticket added by `sccTicketTypes`; set `memberRsvp: false` on an event to hide it.
+- **Hero**: drop the montage at `assets/video/hero-montage.mp4`; the slide shows its poster until then.
 
 ## Design tokens
 
@@ -87,12 +101,12 @@ Self-host these before launch if you want to drop the external request.
 - `.ticket-image` / `.venue-card-image` — CSS gradient stand-ins for posters & venue photos
 - `.logo-chip` — text stand-ins for partner / press logos (see `assets/images/README.md`)
 - Events & Venues cards — dummy listings; wire to a real data source
-- Header nav: **Events · Venues · Private Screening · Gift Card · More** (Gallery / About Us / FAQs). City selector is a ghost dropdown next to the logo; picking a city updates the label only (demo — not wired to routing/content)
-- `#about`, `#private` — anchors only, pages not built yet
+- City selector updates the label only (demo — not wired to routing/content)
+- LinkedIn footer link — `#` until the URL is confirmed
 - Gallery tiles — `.tone-1`…`.tone-6` gradient stand-ins; swap for real photos (the lightbox copies the tone class — change `lbShow()` in `main.js` to set an `<img>` src)
 - Gift card & Join forms — client-side validation + demo success state only; no payment backend. Join accepts the demo coupon `SUNSET500` (₹500 off) — replace `DEMO_CODES` with a server lookup
-- Join The Club: the old site's illustrations are replaced by inline-SVG line icons in `.icon-badge`; the separate "benefits" section was merged into the plan card. No promo strip / newsletter on this page (it *is* the conversion page)
-- All "Join The Club" CTAs point to `join-the-club.html`; the `#join` newsletter block ("Keep Me Informed") remains on other pages
+- Join The Club: the old site's illustrations are replaced by inline-SVG line icons in `.icon-badge`; How It Works + Benefits sit below the form. No promo strip / newsletter on this page (it *is* the conversion page)
+- All "Join The Club" CTAs point to `join-the-club.html`; the `#join` newsletter block ("Keep Me Informed") stays on Home and Venues only
 - Form actions (`#join` newsletter, ticket CTAs, private-screening CTA) — no backend wired
 
 ## Run locally

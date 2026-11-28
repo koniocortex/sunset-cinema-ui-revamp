@@ -17,7 +17,9 @@ var SCC_POSTERS = [
 
 /* ---- Event data: shared by home, events listing, detail & cart ----- */
 /* tag = event type shown on cards; type = filter key on events.html.
-   sessions (optional) = multi-show event → "Buy" opens the sessions popup. */
+   sessions (optional) = multi-show event → "Buy" opens the sessions popup.
+   city defaults to Mumbai. memberRsvp: false hides the Member RSVP ticket.
+   address (optional) = full street address; falls back to venue name + area. */
 var SCC_EVENTS = [
   {
     id: 'la-la-land', title: 'La La Land', tag: 'Candlelight Cinema', type: 'candlelight', photo: 0,
@@ -27,6 +29,7 @@ var SCC_EVENTS = [
     weekday: 'Saturday', day: '6', month: 'September', year: '2026', dateShort: 'Sat, 6 Sep',
     time: '7:30 PM', doors: '7:00 PM',
     venueName: 'Taj Lands End', venueArea: 'Bandra, Mumbai',
+    address: 'Taj Lands End, Byramji Jeejeebhoy Road, Bandstand, Bandra West, Mumbai 400050',
     price: 899,
     sessions: {
       title: 'Sunset Cinema Weekend',
@@ -97,7 +100,7 @@ var SCC_EVENTS = [
     weekday: 'Saturday', day: '20', month: 'September', year: '2026', dateShort: 'Sat, 20 Sep',
     time: '8:00 PM', doors: '7:00 PM',
     venueName: 'Kohinoor Continental', venueArea: 'Andheri East, Mumbai',
-    price: 1099
+    price: 1099, memberRsvp: false
   },
   {
     id: 'amelie', title: 'Amélie', tag: 'Open Air Theater', type: 'open-air', photo: 1,
@@ -130,7 +133,7 @@ var SCC_EVENTS = [
     price: 899
   },
   {
-    id: 'grand-budapest-hotel-indiranagar', title: 'The Grand Budapest Hotel', tag: 'Gourmet Cinema', type: 'gourmet', photo: 1,
+    id: 'grand-budapest-hotel-indiranagar', title: 'SCC Gourmet Cinema: The Grand Budapest Hotel', city: 'Bangalore', tag: 'Gourmet Cinema', type: 'gourmet', photo: 1,
     genres: ['Comedy', 'Adventure'],
     cast: 'Ralph Fiennes, Tony Revolori, Saoirse Ronan, Adrien Brody, Willem Dafoe',
     synopsis: 'Wes Anderson’s whimsical caper follows legendary concierge Gustave H. and his protégé through a decadent European hotel. Paired with a chef-curated tasting menu inspired by the film’s pastel world.',
@@ -140,7 +143,7 @@ var SCC_EVENTS = [
     price: 1199
   },
   {
-    id: 'interstellar-inception-gachibowli', title: 'Interstellar + Inception', tag: 'Drive-in', type: 'drive-in', photo: 2,
+    id: 'interstellar-inception-gachibowli', title: 'Interstellar + Inception', city: 'Hyderabad', tag: 'Drive-in', type: 'drive-in', photo: 2,
     genres: ['Sci-Fi', 'Double Bill'],
     cast: 'Matthew McConaughey, Anne Hathaway, Leonardo DiCaprio, Joseph Gordon-Levitt, Elliot Page',
     synopsis: 'A back-to-back double bill of two Christopher Nolan epics — watch from the comfort of your own car on an open-air drive-in screen, with in-car dining service.',
@@ -184,10 +187,12 @@ var SCC_EVENTS = [
 
 /* Ticket types per event — default menu unless an event sets its own `tickets`. */
 function sccTicketTypes(evt) {
-  return evt.tickets || [
+  var types = evt.tickets || [
     { key: 'nonveg', name: 'Per Person Ticket + F&B (Non Veg)', note: '(Includes 5 Course Tasting Menu + 2 Drinks)', price: evt.price + 500 },
     { key: 'veg', name: 'Per Person Ticket + F&B (Veg)', note: '(Includes 5 Course Tasting Menu + 2 Drinks)', price: evt.price }
   ];
+  if (evt.memberRsvp === false) return types;
+  return types.concat({ key: 'member', name: 'Member RSVP', note: '(Only for SCC subscribers. Includes a plus one)', price: 0, max: 1, member: true });
 }
 
 (function () {
@@ -198,7 +203,21 @@ function sccTicketTypes(evt) {
     close: '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>',
     info: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>',
     minus: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg>',
-    plus: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg>'
+    plus: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg>',
+    clock: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>'
+  };
+
+  /* One icon per IP, shown before its name in badges and filter pills.
+     Adding an IP = one line here. */
+  var IP_PATHS = {
+    candlelight: '<path d="M12 2.5c1.7 1.9 2.4 3.2 2.4 4.3A2.4 2.4 0 0 1 12 9.2a2.4 2.4 0 0 1-2.4-2.4c0-1.1.7-2.4 2.4-4.3Z"/><rect x="8.5" y="12" width="7" height="9.5" rx="1"/><path d="M12 9.2V12"/>',
+    gourmet: '<path d="M3 11.5h18a9 9 0 0 1-5.5 8.2h-7A9 9 0 0 1 3 11.5Z"/><path d="M8.5 21.5h7M13.5 11.5 20.5 3M10 11.5 17 3"/>',
+    'drive-in': '<path d="M4 16.5v-3.4l1.9-5A2 2 0 0 1 7.8 6.8h8.4a2 2 0 0 1 1.9 1.3l1.9 5v3.4Z"/><path d="M4.2 12.5h15.6M7 16.5v2.2M17 16.5v2.2M7.5 14.6h.1M16.5 14.6h.1"/>',
+    'open-air': '<path d="M19.5 14.2A8 8 0 0 1 9.8 4.5a8 8 0 1 0 9.7 9.7Z"/><path d="M17 3.5v5M14.5 6h5"/>'
+  };
+  var ipIcon = function (type) {
+    if (!IP_PATHS[type]) return '';
+    return '<svg class="ip-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + IP_PATHS[type] + '</svg>';
   };
 
   // Demo codes only — replace with a server-side gift card / voucher lookup.
@@ -215,6 +234,43 @@ function sccTicketTypes(evt) {
   };
   var params = new URLSearchParams(window.location.search);
 
+  /* Card date: the event's date, or a range when its shows span several days
+     ("Sat 29 – Sun 30 Aug"). The start time always stays a separate field. */
+  var dateLabel = function (evt) {
+    var single = evt.dateShort.replace(',', '');
+    if (!evt.sessions) return single;
+    var days = evt.sessions.list.map(function (r) { return r.label.split(',')[0]; });
+    var first = days[0].split(' '), last = days[days.length - 1].split(' ');
+    if (days[0] === days[days.length - 1]) return single;
+    if (first[2] === last[2]) return first[0] + ' ' + first[1] + ' – ' + last.join(' ');
+    return days[0] + ' – ' + days[days.length - 1];
+  };
+
+  var cardHTML = function (evt) {
+    var url = 'event-detail.html?id=' + encodeURIComponent(evt.id);
+    return '<article class="ticket" data-type="' + esc(evt.type) + '">' +
+      '<a class="ticket-image" href="' + url + '" tabindex="-1" aria-hidden="true"><img src="' + SCC_PHOTOS[evt.photo % 3] + '" alt="" loading="lazy"><span class="tag">' + ipIcon(evt.type) + esc(evt.tag) + '</span></a>' +
+      '<div class="ticket-body"><h3><a href="' + url + '">' + esc(evt.title) + '</a></h3>' +
+      '<div class="ticket-meta"><span>' + esc(evt.venueName + ', ' + evt.venueArea) + '</span>' +
+      '<div class="ticket-when"><span>' + ICON.cal + esc(dateLabel(evt)) + '</span><span>' + ICON.clock + esc(evt.time) + '</span></div></div>' +
+      '<div class="ticket-foot"><a class="btn btn-outline" href="' + url + '">View Details</a>' +
+      '<a class="btn btn-primary" href="cart.html?id=' + encodeURIComponent(evt.id) + '" data-buy="' + esc(evt.id) + '">Buy Now</a></div></div></article>';
+  };
+
+  /* Event grids: [data-events="id,id"] renders those cards from SCC_EVENTS.
+     Runs before the listing script, which filters the rendered cards. */
+  document.querySelectorAll('[data-events]').forEach(function (grid) {
+    grid.innerHTML = grid.dataset.events.split(',').map(findEvent).filter(Boolean).map(cardHTML).join('');
+  });
+
+  /* Static IP badges and filter pills get the same icons as the cards */
+  document.querySelectorAll('[data-ip]').forEach(function (el) {
+    el.insertAdjacentHTML('afterbegin', ipIcon(el.dataset.ip));
+  });
+  document.querySelectorAll('.filter-pill[data-filter]').forEach(function (el) {
+    el.insertAdjacentHTML('afterbegin', ipIcon(el.dataset.filter));
+  });
+
   /* ---- Mobile navigation ------------------------------------------- */
   var toggle = document.querySelector('.nav-toggle');
   var panel = $('primary-nav');
@@ -227,7 +283,8 @@ function sccTicketTypes(evt) {
       if (open === root.classList.contains('nav-open')) { panel.classList.toggle('open', open); return; }
       if (open) {
         savedY = window.scrollY;
-        root.style.setProperty('--nav-top', header.getBoundingClientRect().bottom + 'px');
+        // open below the nav row; the panel covers the promo strip
+        root.style.setProperty('--nav-top', header.querySelector('nav').getBoundingClientRect().bottom + 'px');
       }
       root.classList.toggle('nav-open', open);
       // unlocking page scroll can reset the position, so put it back
@@ -272,18 +329,40 @@ function sccTicketTypes(evt) {
   document.addEventListener('click', function () { closeDropdowns(null); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeDropdowns(null); });
 
-  /* City selection (demo wiring — label only) */
-  document.querySelectorAll('.city-menu button').forEach(function (b) {
-    b.addEventListener('click', function () {
-      var city = b.textContent.trim();
-      document.querySelectorAll('.city-select-btn b').forEach(function (el) { el.textContent = city; });
-      document.querySelectorAll('.city-menu button').forEach(function (o) {
-        if (o.textContent.trim() === city) o.setAttribute('aria-current', 'true');
-        else o.removeAttribute('aria-current');
-      });
-      closeDropdowns(null);
+  /* City: chosen once in the first-visit popup, remembered per browser.
+     Demo wiring: updates the label only, listings aren't filtered by it. */
+  var CITIES = ['Mumbai', 'Bangalore', 'Hyderabad', 'Delhi NCR', 'Pune'];
+  var storedCity = function () {
+    try { return localStorage.getItem('scc-city'); } catch (err) { return null; }
+  };
+  var setCity = function (city) {
+    document.querySelectorAll('.city-select-btn b').forEach(function (el) { el.textContent = city; });
+    document.querySelectorAll('.city-menu button').forEach(function (o) {
+      if (o.textContent.trim() === city) o.setAttribute('aria-current', 'true');
+      else o.removeAttribute('aria-current');
     });
+    try { localStorage.setItem('scc-city', city); } catch (err) { /* storage unavailable: session only */ }
+  };
+  document.querySelectorAll('.city-menu button').forEach(function (b) {
+    b.addEventListener('click', function () { setCity(b.textContent.trim()); closeDropdowns(null); });
   });
+  if (storedCity()) {
+    setCity(storedCity());
+  } else if (typeof HTMLDialogElement === 'function') {
+    var cityDialog = document.createElement('dialog');
+    cityDialog.className = 'modal modal--city';
+    cityDialog.setAttribute('aria-labelledby', 'cityTitle');
+    cityDialog.innerHTML =
+      '<div class="modal-head"><img src="assets/images/scc-logo.png" alt="" width="815" height="609"><h2 class="display" id="cityTitle">Select your city</h2><p>We\'ll show you the screenings near you.</p></div>' +
+      '<ul class="city-grid">' + CITIES.map(function (c) { return '<li><button type="button" class="btn btn-outline">' + esc(c) + '</button></li>'; }).join('') + '</ul>';
+    document.body.appendChild(cityDialog);
+    cityDialog.addEventListener('cancel', function (e) { e.preventDefault(); }); // a city is required, as on the live site
+    cityDialog.addEventListener('click', function (e) {
+      var b = e.target.closest('button');
+      if (b) { setCity(b.textContent.trim()); cityDialog.close(); }
+    });
+    cityDialog.showModal();
+  }
 
   /* ---- Listings: filter pills + load more (events, venues, gallery) --
      Markup contract: [data-listing data-page=N] holds the items (each with
@@ -300,7 +379,7 @@ function sccTicketTypes(evt) {
     var filter = 'all';
 
     var render = function () {
-      var matches = items.filter(function (it) { return filter === 'all' || it.dataset.type === filter; });
+      var matches = items.filter(function (it) { return filter === 'all' || it.dataset.type.split(' ').indexOf(filter) !== -1; });
       items.forEach(function (it) { it.hidden = true; });
       matches.slice(0, limit).forEach(function (it) { it.hidden = false; });
       if (empty) empty.hidden = matches.length !== 0;
@@ -433,6 +512,40 @@ function sccTicketTypes(evt) {
     });
   }
 
+  /* ---- Home: hero carousel (images + montage video) ---------------- */
+  document.querySelectorAll('[data-hero]').forEach(function (hero) {
+    var slides = Array.prototype.slice.call(hero.querySelectorAll('.hero-slide'));
+    var dots = hero.querySelector('[data-hero-dots]');
+    var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var i = 0;
+    var timer = null;
+    dots.innerHTML = slides.map(function (s, n) {
+      return '<button type="button" aria-label="Show slide ' + (n + 1) + ' of ' + slides.length + '"></button>';
+    }).join('');
+    var buttons = Array.prototype.slice.call(dots.children);
+    var show = function (n) {
+      i = (n + slides.length) % slides.length;
+      slides.forEach(function (s, k) {
+        s.classList.toggle('is-active', k === i);
+        if (s.tagName !== 'VIDEO') return;
+        if (k === i && !still) { var p = s.play(); if (p) p.catch(function () { /* poster stays up */ }); } else s.pause();
+      });
+      buttons.forEach(function (b, k) {
+        if (k === i) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+      });
+    };
+    var start = function () {
+      clearInterval(timer);
+      if (!still) timer = setInterval(function () { show(i + 1); }, 6000);
+    };
+    dots.addEventListener('click', function (e) {
+      var n = buttons.indexOf(e.target.closest('button'));
+      if (n !== -1) { show(n); start(); }
+    });
+    show(0);
+    start();
+  });
+
   /* ---- Home: destination carousel -------------------------------- */
   document.querySelectorAll('[data-carousel]').forEach(function (c) {
     var track = c.querySelector('.carousel-track');
@@ -447,50 +560,47 @@ function sccTicketTypes(evt) {
     window.addEventListener('resize', function () { go(i); });
   });
 
-  /* ---- Event card markup (JS-rendered grids) — mirrors the HTML cards */
-  var cardHTML = function (evt) {
-    var url = 'event-detail.html?id=' + encodeURIComponent(evt.id);
-    return '<article class="ticket">' +
-      '<a class="ticket-image" href="' + url + '" tabindex="-1" aria-hidden="true"><img src="' + SCC_PHOTOS[evt.photo % 3] + '" alt="" loading="lazy"><span class="tag">' + esc(evt.tag) + '</span></a>' +
-      '<div class="ticket-body"><h3><a href="' + url + '">' + esc(evt.title) + '</a></h3>' +
-      '<div class="ticket-meta"><span>' + esc(evt.venueName + ', ' + evt.venueArea) + '</span><span>' + esc(evt.dateShort + ' · ' + evt.time) + '</span></div>' +
-      '<div class="ticket-foot"><a class="link-arrow" href="' + url + '">View Details</a>' +
-      '<a class="btn btn-primary" href="cart.html?id=' + encodeURIComponent(evt.id) + '" data-buy="' + esc(evt.id) + '">Buy Now</a></div></div></article>';
-  };
-
   /* ---- Event detail page: populate from SCC_EVENTS -------------- */
   var detail = $('eventDetail');
   if (detail) {
     var evt = findEvent(params.get('id')) || SCC_EVENTS[0];
     document.title = evt.title + ' — Sunset Cinema Club';
 
-    setText('eventCrumb', evt.title);
     setText('eventTitle', evt.title);
-    setText('eventBannerDate', evt.dateShort + '; ' + evt.time + ' onwards');
+    setText('eventBannerDate', dateLabel(evt));
+    setText('eventBannerTime', evt.time + ' onwards');
     setText('eventBannerVenue', evt.venueName + ', ' + evt.venueArea);
     $('eventBanner').style.backgroundImage = 'url("' + SCC_PHOTOS[(evt.photo + 1) % 3] + '")';
     $('eventTrailer').href = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(evt.title + ' trailer');
     $('eventTrailer').target = '_blank';
     $('eventTrailer').rel = 'noopener';
 
-    $('eventTags').innerHTML = [evt.tag].concat(evt.genres || []).map(function (t) {
+    $('eventTags').innerHTML = '<span class="tag">' + ipIcon(evt.type) + esc(evt.tag) + '</span>' + (evt.genres || []).map(function (t) {
       return '<span class="tag">' + esc(t) + '</span>';
     }).join('');
     setText('eventSynopsis', evt.synopsis);
-    setText('eventSchedule', evt.day + ' ' + evt.month + ', ' + evt.weekday + ' — ' + evt.title);
+    setText('eventSchedule', dateLabel(evt) + ' — ' + evt.title);
     setText('eventGates', 'Gates open at ' + evt.doors + ' and the movie starts at ' + evt.time + '.');
 
     var poster = evt.poster || SCC_POSTERS[evt.photo % 3];
     $('panelPoster').src = poster;
     $('panelPoster').alt = evt.title + ' poster';
     setText('eventCast', evt.cast || '—');
-    setText('panelDate', evt.weekday + ', ' + evt.month.slice(0, 3) + ' ' + evt.day);
-    setText('panelTime', evt.time + ' onwards');
-    setText('panelVenue', evt.venueName + ', ' + evt.venueArea);
-    var buyBtn = $('panelBuy');
-    buyBtn.textContent = 'Buy Tickets – ' + inr(evt.price) + ' onwards';
-    buyBtn.href = 'cart.html?id=' + encodeURIComponent(evt.id);
-    buyBtn.dataset.buy = evt.id;
+    setText('buyBarTitle', evt.title);
+    document.querySelectorAll('[data-event-buy]').forEach(function (b) {
+      b.href = 'cart.html?id=' + encodeURIComponent(evt.id);
+      b.dataset.buy = evt.id;
+    });
+
+    // Buy bar: takes over once the banner's Buy Tickets scrolls out of view,
+    // so exactly one Buy Tickets is on screen at all times (desktop + mobile).
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        $('buyBar').classList.toggle('is-visible', !entries[0].isIntersecting);
+      }).observe($('bannerBuy'));
+    } else {
+      $('buyBar').classList.add('is-visible');
+    }
 
     // Venue map: keyless Google Maps embed from the venue name (swap for a real address/place id)
     var place = evt.address || (evt.venueName + ', ' + evt.venueArea);
@@ -505,37 +615,31 @@ function sccTicketTypes(evt) {
       if (b && openLightbox) openLightbox(eventPhotos, Number(b.dataset.lightboxIndex), evt.title);
     });
 
-    // Recently viewed: per-browser convenience only (falls back to other events)
-    var recent = [];
-    try { recent = JSON.parse(localStorage.getItem('scc-recent') || '[]'); } catch (err) { recent = []; }
-    var picks = recent.filter(function (id) { return id !== evt.id; }).map(findEvent).filter(Boolean);
-    SCC_EVENTS.forEach(function (e) {
-      if (picks.length < 3 && e.id !== evt.id && picks.indexOf(e) === -1) picks.push(e);
-    });
-    $('recentGrid').innerHTML = picks.slice(0, 3).map(cardHTML).join('');
-    try {
-      localStorage.setItem('scc-recent', JSON.stringify([evt.id].concat(recent.filter(function (id) { return id !== evt.id; })).slice(0, 6)));
-    } catch (err) { /* storage unavailable — ignore */ }
-  }
+    // Other events in the same city; hidden when there are none
+    var nearby = SCC_EVENTS.filter(function (e) {
+      return e.id !== evt.id && (e.city || 'Mumbai') === (evt.city || 'Mumbai');
+    }).slice(0, 3);
+    $('recentGrid').innerHTML = nearby.map(cardHTML).join('');
+    $('recentSection').hidden = $('recentDivider').hidden = nearby.length === 0;
 
-  /* ---- FAQ page: search ------------------------------------------ */
-  var faqSearch = $('faqSearch');
-  if (faqSearch) {
-    var faqGroups = Array.prototype.slice.call(document.querySelectorAll('#faqList .faq-group:not(.empty-state)'));
-    faqSearch.addEventListener('input', function () {
-      var q = faqSearch.value.trim().toLowerCase();
-      var total = 0;
-      faqGroups.forEach(function (g) {
-        var shown = 0;
-        g.querySelectorAll('.faq-item').forEach(function (item) {
-          var match = !q || item.textContent.toLowerCase().indexOf(q) !== -1;
-          item.hidden = !match;
-          if (match) shown++;
-        });
-        g.hidden = shown === 0;
-        total += shown;
+    // Venue Details / Terms & Conditions tabs
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('[data-tabs] [role="tab"]'));
+    var selectTab = function (tab) {
+      tabs.forEach(function (t) {
+        var on = t === tab;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        $(t.getAttribute('aria-controls')).hidden = !on;
       });
-      $('faqEmpty').hidden = total !== 0;
+    };
+    tabs.forEach(function (tab, n) {
+      tab.addEventListener('click', function () { selectTab(tab); });
+      tab.addEventListener('keydown', function (e) {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        var next = tabs[(n + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length];
+        selectTab(next);
+        next.focus();
+      });
     });
   }
 
@@ -630,29 +734,33 @@ function sccTicketTypes(evt) {
     var subtotal = function () {
       return types.reduce(function (sum, t) { return sum + t.price * qty[t.key]; }, 0);
     };
+    var selected = function (test) {
+      return types.filter(function (t) { return qty[t.key] > 0 && test(t); }).length > 0;
+    };
     var cRender = function () {
       types.forEach(function (t) {
         var box = document.querySelector('.qty[data-key="' + t.key + '"]');
         box.querySelector('output').textContent = (qty[t.key] < 10 ? '0' : '') + qty[t.key];
         box.querySelector('[data-step="-1"]').disabled = qty[t.key] === 0;
-        box.querySelector('[data-step="1"]').disabled = qty[t.key] >= MAX_QTY;
+        box.querySelector('[data-step="1"]').disabled = qty[t.key] >= (t.max || MAX_QTY);
       });
       $('cartLines').innerHTML = types.filter(function (t) { return qty[t.key] > 0; }).map(function (t) {
         return '<li><span>' + esc(t.name) + ' <span class="info-tip" tabindex="0" aria-label="' + esc(t.note) + '">' + ICON.info +
-          '<span class="tip" role="tooltip">' + esc(t.note) + ' — ₹' + inr2(t.price) + ' each</span></span></span><span>× ' + qty[t.key] + '</span></li>';
+          '<span class="tip" role="tooltip">' + esc(t.note) + '</span></span></span><span>× ' + qty[t.key] + '</span></li>';
       }).join('');
       var sub = subtotal();
       cDiscount = Math.min(cDiscount, sub);
       setText('cartSubtotal', inr2(sub));
       setText('cartDiscount', inr2(cDiscount));
       setText('cartTotal', inr2(sub - cDiscount));
-      setText('cartPay', 'Proceed to Pay ₹' + inr2(sub - cDiscount));
+      setText('cartPay', sub - cDiscount > 0 ? 'Proceed to Pay' : 'Submit Order');
     };
     $('ticketRows').addEventListener('click', function (e) {
       var b = e.target.closest('[data-step]');
       if (!b) return;
       var key = b.closest('.qty').dataset.key;
-      qty[key] = Math.max(0, Math.min(MAX_QTY, qty[key] + Number(b.dataset.step)));
+      var type = types.filter(function (t) { return t.key === key; })[0];
+      qty[key] = Math.max(0, Math.min(type.max || MAX_QTY, qty[key] + Number(b.dataset.step)));
       cRender();
     });
     voucher('cart', subtotal, function (d) { cDiscount = d; cRender(); });
@@ -660,10 +768,15 @@ function sccTicketTypes(evt) {
     twoStep({
       step1: 'cartStep1', step2: 'cartStep2', success: 'cartSuccess', stepper: 'cartStepper',
       check1: function () {
-        var ok = subtotal() > 0;
+        var ok = selected(function () { return true; });
         $('cartError1').textContent = 'Add at least one ticket to continue.';
         $('cartError1').hidden = ok;
         return ok;
+      },
+      enter2: function () {
+        var member = selected(function (t) { return t.member; });
+        $('cartMemberField').hidden = !member;
+        $('cartMemberId').required = member;
       },
       check2: function () { return validate($('cartStep2'), $('cartError2'), 'Please fill in every field with valid details.'); },
       done: function () {
@@ -674,10 +787,14 @@ function sccTicketTypes(evt) {
     cRender();
   }
 
-  /* ---- Gift card ---------------------------------------------------- */
-  if ($('giftStep1')) {
+  /* ---- Gift card: one form, straight to payment -------------------- */
+  if ($('giftForm')) {
     var gDiscount = 0;
-    var gAmount = function () { return Number(document.querySelector('input[name="amount"]:checked').value); };
+    var gIsCustom = function () { return document.querySelector('input[name="amount"]:checked').value === 'custom'; };
+    var gAmount = function () {
+      var v = gIsCustom() ? $('gcCustom').value : document.querySelector('input[name="amount"]:checked').value;
+      return Number(v) || 0;
+    };
     var fmtDate = function (d) {
       return ('0' + d.getDate()).slice(-2) + '/' + ('0' + (d.getMonth() + 1)).slice(-2) + '/' + d.getFullYear();
     };
@@ -687,26 +804,43 @@ function sccTicketTypes(evt) {
     setText('gcValidTill', fmtDate(till));
 
     var gRender = function () {
+      $('gcCustomField').hidden = !gIsCustom();
+      $('gcCustom').required = gIsCustom();
       gDiscount = Math.min(gDiscount, gAmount());
       setText('gcPreviewAmount', '₹ ' + inr2(gAmount()));
       setText('gcReviewAmount', inr(gAmount()));
       setText('gcReviewDiscount', inr(gDiscount));
       setText('gcReviewTotal', inr(gAmount() - gDiscount));
-      setText('gcPay', 'Proceed to Pay ' + inr(gAmount() - gDiscount));
     };
-    $('giftStep1').addEventListener('change', gRender);
+    $('giftForm').addEventListener('change', gRender);
+    $('gcCustom').addEventListener('input', gRender);
     voucher('gc', gAmount, function (d) { gDiscount = d; gRender(); });
 
-    twoStep({
-      step1: 'giftStep1', step2: 'giftStep2', success: 'giftSuccess', stepper: 'giftStepper',
-      check1: function () { return validate($('giftStep1'), $('gcError1'), 'Please add the recipient’s name and a valid email.'); },
-      enter2: function () { setText('gcReviewTo', $('gcName').value.trim()); gRender(); },
-      check2: function () { return validate($('giftStep2'), $('gcError2'), 'Please fill in every field with valid details.'); },
-      done: function () {
-        setText('gcSuccessText', 'A ' + inr(gAmount()) + ' gift card is on its way to ' + $('gcName').value.trim() + '.');
-      }
+    $('giftForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      // Demo only: no payment backend wired. Replace with checkout.
+      if (!validate($('giftForm'), $('gcError'), 'Please fill in every required field with valid details.')) return;
+      setText('gcSuccessText', 'A ' + inr(gAmount()) + ' gift card is on its way to ' + $('gcName').value.trim() + '.');
+      $('giftForm').hidden = true;
+      $('giftSuccess').hidden = false;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      $('giftSuccess').focus();
     });
     gRender();
+  }
+
+  /* ---- Private screening request ----------------------------------- */
+  if ($('privateForm')) {
+    $('privateForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      // Demo only: wire to the enquiry inbox or CRM.
+      if (!validate($('privateForm'), $('pError'), 'Please fill in every required field with valid details.')) return;
+      setText('pSuccessText', 'Thanks, ' + $('pName').value.trim() + '. Our team will get in touch with you shortly.');
+      $('privateForm').hidden = true;
+      $('privateSuccess').hidden = false;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      $('privateSuccess').focus();
+    });
   }
 
   /* ---- Join The Club ------------------------------------------------ */
@@ -716,7 +850,6 @@ function sccTicketTypes(evt) {
     var jRender = function () {
       setText('jReviewDiscount', inr(jDiscount));
       setText('jReviewTotal', inr(PLAN - jDiscount));
-      setText('jPay', 'Pay ' + inr(PLAN - jDiscount) + ' & Join');
     };
     voucher('j', function () { return PLAN; }, function (d) { jDiscount = d; jRender(); });
 
