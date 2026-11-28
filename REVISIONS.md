@@ -65,7 +65,7 @@ Next review: **Thu Nov 12, 11:30.** `[ ]` to do · `[x]` built · `[!]` blocked 
 - [ ] Sanchit: "Buy" vs "Book" wording. Cards and the event page say Buy; the sessions pop-up says Book Tickets; ₹0 member orders end in Submit Order
 - [ ] Sanchit: Chandigarh is a city on the live site but not in this build ("five cities")
 - [ ] Sanchit: gift card custom amount limits (₹500 to ₹50,000 are placeholders)
-- [ ] Vasu: promo strip is not persistent yet, and not on Home or Join (mentioned as persistent in the meeting)
-- [ ] Vasu: "Not a member yet? Join the Club" banner still sits under the cart; it competes with paying
-- [ ] Vasu: mobile event page shows two Buy Tickets on first load (banner + bar)
-- [ ] Vasu: footer contact details are dummy; live site uses contact@sunsetcinemaclub.in and 022-48930438
+- [x] Vasu: promo strip now sticks inside the header on every page incl. Home; left off Join (that page is the pitch)
+- [x] Vasu: removed the "Not a member yet? Join the Club" banner from the cart
+- [x] Vasu: mobile buy bar now slides in once the banner's Buy Tickets scrolls off (same as desktop): one CTA on screen at all times
+- [x] Vasu: contact details switched to the live site's contact@sunsetcinemaclub.in and 022-48930438 (footer, FAQ, List your Venue)

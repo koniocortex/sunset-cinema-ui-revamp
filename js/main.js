@@ -283,7 +283,8 @@ function sccTicketTypes(evt) {
       if (open === root.classList.contains('nav-open')) { panel.classList.toggle('open', open); return; }
       if (open) {
         savedY = window.scrollY;
-        root.style.setProperty('--nav-top', header.getBoundingClientRect().bottom + 'px');
+        // open below the nav row; the panel covers the promo strip
+        root.style.setProperty('--nav-top', header.querySelector('nav').getBoundingClientRect().bottom + 'px');
       }
       root.classList.toggle('nav-open', open);
       // unlocking page scroll can reset the position, so put it back
@@ -591,8 +592,8 @@ function sccTicketTypes(evt) {
       b.dataset.buy = evt.id;
     });
 
-    // Buy bar: always on for mobile (CSS). On desktop it takes over once the
-    // banner's Buy Tickets scrolls out of view, then stays for the whole page.
+    // Buy bar: takes over once the banner's Buy Tickets scrolls out of view,
+    // so exactly one Buy Tickets is on screen at all times (desktop + mobile).
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (entries) {
         $('buyBar').classList.toggle('is-visible', !entries[0].isIntersecting);
