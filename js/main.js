@@ -330,8 +330,22 @@ function sccTicketTypes(evt) {
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeDropdowns(null); });
 
   /* City: chosen once in the first-visit popup, remembered per browser.
+     CITIES is the single list behind the popup, header menu, footer and city
+     form fields: add a city here and it appears everywhere (order = live site).
      Demo wiring: updates the label only, listings aren't filtered by it. */
-  var CITIES = ['Mumbai', 'Bangalore', 'Hyderabad', 'Delhi NCR', 'Pune'];
+  var CITIES = ['Mumbai', 'Bangalore', 'Hyderabad', 'Delhi NCR', 'Pune', 'Chandigarh',
+    'Bhubaneswar', 'Ludhiana', 'Meerut', 'Vizag', 'Bhopal', 'Mangaluru'];
+  var cityOptions = CITIES.map(function (c) { return '<option>' + esc(c) + '</option>'; }).join('');
+  document.querySelectorAll('[data-city-menu]').forEach(function (ul) {
+    ul.innerHTML = CITIES.map(function (c) { return '<li><button type="button">' + esc(c) + '</button></li>'; }).join('');
+  });
+  document.querySelectorAll('[data-city-links]').forEach(function (ul) {
+    ul.innerHTML = CITIES.map(function (c) { return '<li><a href="events.html">' + esc(c) + '</a></li>'; }).join('');
+  });
+  document.querySelectorAll('select[data-city-options]').forEach(function (sel) {
+    sel.insertAdjacentHTML('beforeend', cityOptions);
+  });
+
   var storedCity = function () {
     try { return localStorage.getItem('scc-city'); } catch (err) { return null; }
   };
@@ -349,17 +363,26 @@ function sccTicketTypes(evt) {
   if (storedCity()) {
     setCity(storedCity());
   } else if (typeof HTMLDialogElement === 'function') {
+    // First visit: a dropdown, not a grid of buttons, so the list can keep growing
     var cityDialog = document.createElement('dialog');
     cityDialog.className = 'modal modal--city';
     cityDialog.setAttribute('aria-labelledby', 'cityTitle');
     cityDialog.innerHTML =
       '<div class="modal-head"><img src="assets/images/scc-logo.png" alt="" width="815" height="609"><h2 class="display" id="cityTitle">Select your city</h2><p>We\'ll show you the screenings near you.</p></div>' +
-      '<ul class="city-grid">' + CITIES.map(function (c) { return '<li><button type="button" class="btn btn-outline">' + esc(c) + '</button></li>'; }).join('') + '</ul>';
+      '<form class="city-form" method="dialog">' +
+        '<label class="sr-only" for="cityPick">City</label>' +
+        '<div class="input-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>' +
+        '<select class="input" id="cityPick" required><option value="" disabled selected>Choose your city</option>' + cityOptions + '</select></div>' +
+        '<button type="submit" class="btn btn-primary" disabled>Continue</button>' +
+      '</form>';
     document.body.appendChild(cityDialog);
+    var cityPick = cityDialog.querySelector('select');
+    var cityGo = cityDialog.querySelector('button');
     cityDialog.addEventListener('cancel', function (e) { e.preventDefault(); }); // a city is required, as on the live site
-    cityDialog.addEventListener('click', function (e) {
-      var b = e.target.closest('button');
-      if (b) { setCity(b.textContent.trim()); cityDialog.close(); }
+    cityPick.addEventListener('change', function () { cityGo.disabled = !cityPick.value; });
+    cityDialog.querySelector('form').addEventListener('submit', function (e) {
+      if (!cityPick.value) { e.preventDefault(); return; }
+      setCity(cityPick.value);
     });
     cityDialog.showModal();
   }
