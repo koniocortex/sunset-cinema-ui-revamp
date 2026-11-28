@@ -63,7 +63,8 @@ Next review: **Thu Nov 12, 11:30.** `[ ]` to do · `[x]` built · `[!]` blocked 
 ## To confirm
 - [ ] Sanchit: approve the desktop sticky Buy Tickets bar ("show me before final go-ahead")
 - [ ] Sanchit: "Buy" vs "Book" wording. Cards and the event page say Buy; the sessions pop-up says Book Tickets; ₹0 member orders end in Submit Order
-- [ ] Sanchit: Chandigarh is a city on the live site but not in this build ("five cities")
+- [x] City pop-up is now a dropdown (Nov 28 feedback) with all 12 live-site cities; one `CITIES` list in `js/main.js` feeds the pop-up, header menu, footer and city fields
+- [ ] Sanchit: SCC is in 13 cities but the live site and his screenshot list 12. Which is the 13th?
 - [ ] Sanchit: gift card custom amount limits (₹500 to ₹50,000 are placeholders)
 - [x] Vasu: promo strip now sticks inside the header on every page incl. Home; left off Join (that page is the pitch)
 - [x] Vasu: removed the "Not a member yet? Join the Club" banner from the cart
