@@ -8,7 +8,8 @@ var SCC_PHOTOS = [
   'assets/images/photos/screening-3.jpg'
 ];
 /* Portrait (2:3) film posters for the detail page. Placeholder crops —
-   give an event its own `poster` path to use the real one-sheet. */
+   give an event its own `poster` path to use the real one-sheet, or
+   `posters` (up to 3) to rotate one-sheets and partner logos. */
 var SCC_POSTERS = [
   'assets/images/posters/poster-1.jpg',
   'assets/images/posters/poster-2.jpg',
@@ -31,6 +32,7 @@ var SCC_EVENTS = [
     venueName: 'Taj Lands End', venueArea: 'Bandra, Mumbai',
     address: 'Taj Lands End, Byramji Jeejeebhoy Road, Bandstand, Bandra West, Mumbai 400050',
     price: 899,
+    posters: ['assets/images/posters/poster-1.jpg', 'assets/images/posters/poster-3.jpg', 'assets/images/posters/poster-2.jpg'],
     sessions: {
       title: 'Sunset Cinema Weekend',
       dates: 'Sat, 6 September – Sun, 7 September 2026 · 4:30 PM onwards',
@@ -130,7 +132,8 @@ var SCC_EVENTS = [
     weekday: 'Sunday', day: '30', month: 'August', year: '2026', dateShort: 'Sun, 30 Aug',
     time: '7:30 PM', doors: '7:00 PM',
     venueName: 'Rooftop, Bandra', venueArea: 'Mumbai',
-    price: 899
+    price: 899,
+    posters: ['assets/images/posters/poster-1.jpg', 'assets/images/posters/poster-2.jpg', 'assets/images/posters/poster-3.jpg']
   },
   {
     id: 'grand-budapest-hotel-indiranagar', title: 'SCC Gourmet Cinema: The Grand Budapest Hotel', city: 'Bangalore', tag: 'Gourmet Cinema', type: 'gourmet', photo: 1,
@@ -140,7 +143,8 @@ var SCC_EVENTS = [
     weekday: 'Friday', day: '5', month: 'September', year: '2026', dateShort: 'Fri, 5 Sep',
     time: '8:00 PM', doors: '7:00 PM',
     venueName: 'Microbrewery, Indiranagar', venueArea: 'Bangalore',
-    price: 1199
+    price: 1199,
+    posters: ['assets/images/posters/poster-2.jpg', 'assets/images/posters/poster-3.jpg', 'assets/images/posters/poster-1.jpg']
   },
   {
     id: 'interstellar-inception-gachibowli', title: 'Interstellar + Inception', city: 'Hyderabad', tag: 'Drive-in', type: 'drive-in', photo: 2,
@@ -151,6 +155,46 @@ var SCC_EVENTS = [
     time: '7:00 PM', doors: '6:00 PM',
     venueName: 'Amphitheatre, Gachibowli', venueArea: 'Hyderabad',
     price: 799
+  },
+  {
+    id: 'amelie-ub-city', title: 'Amélie', city: 'Bangalore', tag: 'Open Air Theater', type: 'open-air', photo: 1,
+    genres: ['Romance', 'Comedy', 'World Cinema'],
+    cast: 'Audrey Tautou, Mathieu Kassovitz, Rufus, Yolande Moreau',
+    synopsis: 'Jean-Pierre Jeunet’s whimsical Parisian fable about a shy waitress who sets out to change the lives of those around her — screened under the open sky.',
+    weekday: 'Saturday', day: '13', month: 'September', year: '2026', dateShort: 'Sat, 13 Sep',
+    time: '8:00 PM', doors: '7:00 PM',
+    venueName: 'Rooftop, UB City', venueArea: 'Bangalore',
+    price: 799
+  },
+  {
+    id: 'dil-chahta-hai-whitefield', title: 'Dil Chahta Hai', city: 'Bangalore', tag: 'Candlelight Cinema', type: 'candlelight', photo: 2,
+    genres: ['Bollywood', 'Comedy', 'Drama'],
+    cast: 'Aamir Khan, Saif Ali Khan, Akshaye Khanna, Preity Zinta, Dimple Kapadia',
+    synopsis: 'Farhan Akhtar’s coming-of-age classic about friendship, love and self-discovery — a candlelit evening celebrating one of Bollywood’s most iconic ensemble films.',
+    weekday: 'Saturday', day: '20', month: 'September', year: '2026', dateShort: 'Sat, 20 Sep',
+    time: '7:30 PM', doors: '7:00 PM',
+    venueName: 'Lawn, Whitefield', venueArea: 'Bangalore',
+    price: 899
+  },
+  {
+    id: 'spirited-away-jubilee-hills', title: 'Spirited Away', city: 'Hyderabad', tag: 'Open Air Theater', type: 'open-air', photo: 1,
+    genres: ['Animation', 'Family'],
+    cast: 'Rumi Hiiragi, Miyu Irino, Mari Natsuki (English dub: Daveigh Chase, Jason Marsden)',
+    synopsis: 'Studio Ghibli’s beloved masterpiece about a young girl lost in a spirit world. An early-evening family screening with kid-friendly seating.',
+    weekday: 'Sunday', day: '14', month: 'September', year: '2026', dateShort: 'Sun, 14 Sep',
+    time: '6:00 PM', doors: '5:15 PM',
+    venueName: 'Garden, Jubilee Hills', venueArea: 'Hyderabad',
+    price: 699
+  },
+  {
+    id: 'whiplash-hitech-city', title: 'Whiplash', city: 'Hyderabad', tag: 'Gourmet Cinema', type: 'gourmet', photo: 0,
+    genres: ['Drama', 'Music'],
+    cast: 'Miles Teller, J.K. Simmons, Paul Reiser, Melissa Benoist',
+    synopsis: 'A relentless music student and an abusive instructor push each other to the edge in Damien Chazelle’s electrifying drama. Paired with a chef-curated tasting menu.',
+    weekday: 'Saturday', day: '20', month: 'September', year: '2026', dateShort: 'Sat, 20 Sep',
+    time: '8:00 PM', doors: '7:00 PM',
+    venueName: 'Terrace, HITEC City', venueArea: 'Hyderabad',
+    price: 1099
   }
 ];
 
@@ -535,8 +579,9 @@ function sccTicketTypes(evt) {
     });
   }
 
-  /* ---- Home: hero carousel (images + montage video) ---------------- */
-  document.querySelectorAll('[data-hero]').forEach(function (hero) {
+  /* ---- Slideshow: home hero (images + montage video), event posters --
+     root holds .hero-slide items and a [data-hero-dots] container. */
+  var slideshow = function (hero, delay) {
     var slides = Array.prototype.slice.call(hero.querySelectorAll('.hero-slide'));
     var dots = hero.querySelector('[data-hero-dots]');
     var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -559,7 +604,7 @@ function sccTicketTypes(evt) {
     };
     var start = function () {
       clearInterval(timer);
-      if (!still) timer = setInterval(function () { show(i + 1); }, 6000);
+      if (!still) timer = setInterval(function () { show(i + 1); }, delay);
     };
     dots.addEventListener('click', function (e) {
       var n = buttons.indexOf(e.target.closest('button'));
@@ -567,7 +612,8 @@ function sccTicketTypes(evt) {
     });
     show(0);
     start();
-  });
+  };
+  document.querySelectorAll('[data-hero]').forEach(function (hero) { slideshow(hero, 6000); });
 
   /* ---- Home: destination carousel -------------------------------- */
   document.querySelectorAll('[data-carousel]').forEach(function (c) {
@@ -605,9 +651,18 @@ function sccTicketTypes(evt) {
     setText('eventSchedule', dateLabel(evt) + ' — ' + evt.title);
     setText('eventGates', 'Gates open at ' + evt.doors + ' and the movie starts at ' + evt.time + '.');
 
-    var poster = evt.poster || SCC_POSTERS[evt.photo % 3];
-    $('panelPoster').src = poster;
-    $('panelPoster').alt = evt.title + ' poster';
+    // posters (optional, up to 3) = rotating one-sheets / partner logos; else one poster
+    var posters = (evt.posters || []).slice(0, 3);
+    if (posters.length > 1) {
+      var posterBox = $('panelPoster').parentNode;
+      posterBox.innerHTML = posters.map(function (src, n) {
+        return '<img class="hero-slide" src="' + esc(src) + '" alt="' + esc(evt.title) + ' poster ' + (n + 1) + ' of ' + posters.length + '"' + (n ? ' loading="lazy"' : '') + ' width="600" height="900">';
+      }).join('') + '<div class="hero-dots" data-hero-dots></div>';
+      slideshow(posterBox, 4000);
+    } else {
+      $('panelPoster').src = posters[0] || evt.poster || SCC_POSTERS[evt.photo % 3];
+      $('panelPoster').alt = evt.title + ' poster';
+    }
     setText('eventCast', evt.cast || '—');
     setText('buyBarTitle', evt.title);
     document.querySelectorAll('[data-event-buy]').forEach(function (b) {

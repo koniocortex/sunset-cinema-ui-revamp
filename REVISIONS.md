@@ -70,3 +70,12 @@ Next review: **Thu Nov 12, 11:30.** `[ ]` to do · `[x]` built · `[!]` blocked 
 - [x] Vasu: removed the "Not a member yet? Join the Club" banner from the cart
 - [x] Vasu: mobile buy bar now slides in once the banner's Buy Tickets scrolls off (same as desktop): one CTA on screen at all times
 - [x] Vasu: contact details switched to the live site's contact@sunsetcinemaclub.in and 022-48930438 (footer, FAQ, List your Venue)
+
+## Dec 17 review with Sanchit (~95% signed off)
+- [x] Home: "Members watch free" strip removed (kept on every other page except Join)
+- [x] Event page: "Other events in your city" was hidden on Bangalore/Hyderabad events because the demo data had no other events there. Added 2 demo events each for Bangalore and Hyderabad; the logic (same city as the event, hidden when none) is unchanged
+- [x] Event page: poster can rotate up to 3 images (posters / partner logos) via `posters: [...]` on an event in `js/main.js`; demo on La La Land (both) and The Grand Budapest Hotel (Bangalore). Others keep a single poster
+- [ ] Vasu: send Sanchit the zip of this build for Mahesh (code vs Figma handoff)
+- [!] Sanchit: decide with sales whether "Members watch free" stays sitewide; copy may change (Gourmet Cinema isn't free for members)
+- [!] Sanchit: Private Screening copy, About Us content; gift card default (preset vs custom)
+- [!] Sanchit: call with Mahesh (~Sun Dec 20), then a feedback doc

@@ -968,3 +968,8 @@ h1.hero-title em{font-style:normal;color:var(--orange);}
   .ticket-table td:first-child{grid-column:1 / -1;}
   .ticket-table .col-price{text-align:left;align-self:center;}
 }
+
+/* rotating poster set (event.posters): reuses the hero slideshow */
+.event-poster{position:relative;}
+.event-poster .hero-dots{bottom:10px;}
+.event-poster .hero-dots button::before{box-shadow:0 0 0 1px rgba(0,0,0,0.35);}
